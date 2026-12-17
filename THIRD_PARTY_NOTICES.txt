@@ -1,0 +1,16 @@
+CELSYNIQ NEURON 1.1 — INFORMACJE O KOMPONENTACH ZEWNĘTRZNYCH
+
+Firmware korzysta z następujących komponentów i ich licencji:
+
+- Arduino-ESP32 / ESP-IDF — LGPL-2.1 oraz licencje komponentów Espressif.
+- Adafruit GFX Library — BSD-3-Clause.
+- Adafruit ST7735 and ST7789 Library — BSD-3-Clause.
+- Adafruit SHT4x Library — MIT.
+- RTClib — MIT.
+- PubSubClient — MIT.
+- ArduinoJson 7 — MIT.
+- LittleFS — BSD-3-Clause.
+
+Zależności pośrednie (m.in. Adafruit BusIO i Adafruit Unified Sensor) zachowują własne licencje. Przed redystrybucją skompilowanego firmware należy dołączyć wymagane teksty licencji bibliotek użytych w konkretnej kompilacji.
+
+CELSYNIQ jako projekt jest udostępniany na licencji GNU GPL-3.0-or-later.

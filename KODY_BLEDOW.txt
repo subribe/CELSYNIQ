@@ -1,0 +1,23 @@
+ Diagnostyka i kody błędów
+
+| Kod restartu ESP-IDF | Interpretacja |
+|---:|---|
+| 0 | Nieznana przyczyna |
+| 1 | Włączenie zasilania |
+| 2 | Reset zewnętrzny |
+| 3 | Restart programowy |
+| 4 | Panic / awaria programu |
+| 5 | Watchdog przerwań |
+| 6 | Watchdog zadania |
+| 7 | Inny watchdog |
+| 8 | Wybudzenie deep sleep |
+| 9 | Brownout — niskie napięcie |
+| 10 | Reset SDIO |
+| 11 | USB |
+| 12 | JTAG |
+| 13 | eFuse |
+| 14 | Zakłócenie zasilania |
+| 15 | Zablokowanie CPU |
+
+
+

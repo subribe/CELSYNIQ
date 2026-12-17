@@ -1,0 +1,21 @@
+PASS: JS, HTML ids/logo, HA YAML syntax, CSV schema, firmware contracts, V3 unchanged partition offsets/hash.
+PASS A/B checkpoint, interrupted write, CRC corruption, reset, persisted delay and alarm
+PASS relay limits, hysteresis, ventilation, trends, LCD, OFF
+PASS relay limits, hysteresis, ventilation, trends, LCD, OFF
+bytes state 207112 learner 441776 example 248 frame 388
+period 7 classified 7
+period 14 classified 14
+period 28 classified 28
+PASS 72h no response, recovery, OFF, wrap, window, six horizons, limited resources, promotion, rollback, cold deficit, stable sensor, midnight
+bytes state 207112 learner 441776 example 248 frame 388
+period 7 classified 7
+period 14 classified 14
+period 28 classified 28
+PASS 72h no response, recovery, OFF, wrap, window, six horizons, limited resources, promotion, rollback, cold deficit, stable sensor, midnight
+390
+320 320
+360 360
+412 412
+1280 1280
+PASS mobile widths, stale forecasts, reset lock, setup wizard and plan (mock)
+PASS SYNAPSE 2.0 RC1

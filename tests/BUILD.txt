@@ -1,0 +1,9 @@
+CO ACTIVE
+/tmp/arduino-cli compile -j 6 --fqbn esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,CDCOnBoot=cdc,FlashMode=qio,EraseFlash=none,PartitionScheme=huge_app --build-path /tmp/b20 --output-dir /tmp/out20 CELSYNIQ
+Sketch uses 1425146 bytes (45%) of program storage space. Maximum is 3145728 bytes.
+Global variables use 83072 bytes (25%) of dynamic memory, leaving 244608 bytes for local variables. Maximum is 327680 bytes.
+
+BENCH — kopia projektu, CELSYNIQ_BENCH_ONLY 1
+/tmp/arduino-cli compile -j 6 --fqbn esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,CDCOnBoot=cdc,FlashMode=qio,EraseFlash=none,PartitionScheme=huge_app --build-path /tmp/bbench --output-dir /tmp/obench /tmp/CELSYNIQ
+Sketch uses 1425230 bytes (45%) of program storage space. Maximum is 3145728 bytes.
+Global variables use 83072 bytes (25%) of dynamic memory, leaving 244608 bytes for local variables. Maximum is 327680 bytes.

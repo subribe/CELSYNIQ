@@ -1,0 +1,25 @@
+alias: CELSYNIQ - Temperatura zewnętrzna
+description: Przesyłanie temperatury zewnętrznej do termostatu
+triggers:
+  - trigger: time_pattern
+    minutes: "/1"
+  - trigger: state
+    entity_id: sensor.temperatura_zewnetrzna
+  - trigger: homeassistant
+    event: start
+conditions: []
+actions:
+  - action: mqtt.publish
+    data:
+      topic: "celsyniq/outdoor/set"
+      qos: 1
+      retain: false
+      payload: >-
+        {% set s = expand('sensor.temperatura_zewnetrzna') | first | default(none) %}
+        {% set t = s.state | float(none) if s else none %}
+        {{ {
+          "temperature": t,
+          "valid": t is not none and -50 <= t <= 60,
+          "measured_at": as_timestamp(s.last_reported, 0) | int if s else 0
+        } | to_json }}
+mode: single

@@ -1,0 +1,11 @@
+/build/
+/CELSYNIQ/build/
+*.bin
+*.elf
+*.map
+*.hex
+*.zip
+*.pyc
+__pycache__/
+.vscode/
+.idea/

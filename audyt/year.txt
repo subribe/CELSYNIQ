@@ -1,0 +1,1 @@
+year promotions 93 rollbacks 1 runs 4595 n 387474 replay 14798 relay 0 err 0.281476 outside 36.1913 range 20.8624 22.2168 starts 4582 short 0

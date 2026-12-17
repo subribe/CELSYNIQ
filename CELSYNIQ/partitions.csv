@@ -1,0 +1,7 @@
+# CELSYNIQ V3 FULL — ESP32-S3 N16R8, 16 MB Flash, single factory application.
+# NVS retains its V2.B offset and size. Old file-system contents are intentionally replaced.
+# Name,      Type, SubType, Offset,   Size,      Flags
+nvs,         data, nvs,     0x9000,   0x5000,
+phy_init,    data, phy,     0xf000,   0x1000,
+factory,     app,  factory, 0x10000,  0x500000,
+spiffs,      data, spiffs,  0x510000, 0xAF0000,
