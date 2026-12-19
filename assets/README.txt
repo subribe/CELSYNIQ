@@ -1,3 +1,2 @@
 Logo CELSYNIQ — lokalne warianty jasny i ciemny.
-Wersje PNG są osadzane bezpośrednio w WebGUI przez tools/embed_web.py.
-Po zmianie plików graficznych uruchom skrypt ponownie.
+Grafiki są osadzone w web/index.html. Po zmianie kodu HTML uruchom python3 tools/embed_web.py.

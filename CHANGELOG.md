@@ -1,3 +1,7 @@
-# 2.0 RC1 SYNAPSE
+# HYST 2.0 RC1
 
-Sieć 48–96–64–32–12, MPC, zapis A/B, powrót wag, okresy 7/14/28 dni, pamięć sezonowa, odrzucanie zaburzeń, diagnostyka, kreator offline, rejestrator i odrębny wariant BENCH. Usunięto eksport i import wag oraz bufor kopii. Model zaczyna od zera.
+- Sterowanie wyłącznie histerezą w trybie harmonogramu i ręcznym. Oddzielny OFF.
+- Wykrywanie wietrzenia i ochrona przed wychłodzeniem w obu trybach grzania.
+- Własne identyfikatory i tematy MQTT, osobna karta urządzenia oraz przykłady Home Assistant.
+- Panel wyświetla dolny próg i aktywną histerezę. Zaktualizowano CSV, instrukcję w urządzeniu, logi i testy.
+- Zachowano układ NVS, kopię formatu 11 i partycje. Nieobsługiwany tryb po aktualizacji przechodzi do OFF.

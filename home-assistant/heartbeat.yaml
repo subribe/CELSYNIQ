@@ -1,4 +1,4 @@
-alias: CELSYNIQ - Obecność Home Assistant
+alias: CELSYNIQ HYST - Obecność Home Assistant
 description: Heartbeat dla ikony Home Assistant na wyświetlaczu termostatu
 triggers:
   - trigger: time_pattern
@@ -9,7 +9,7 @@ conditions: []
 actions:
   - action: mqtt.publish
     data:
-      topic: home/thermostat/esp32s3_thermostat_XXXXXX/v2alpha1/ha/heartbeat
+      topic: home/thermostat/celsyniq_hyst_XXXXXX/ha/heartbeat
       payload: online
       qos: 0
       retain: false

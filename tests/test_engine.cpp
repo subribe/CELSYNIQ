@@ -6,6 +6,15 @@
 #include <vector>
 
 int main(){
+  rules::ResponseWatch response;
+  for(int m=0;m<119;m++)assert(!response.sample(21,50,true,true));
+  assert(response.sample(21,50,true,true));
+  assert(!response.sample(21.3f,50,true,true));
+  assert(!response.sample(NAN,50,false,true));
+  assert(!rules::hysteresis(21.9f,22,.5f,false));
+  assert(rules::hysteresis(21.5f,22,.5f,false));
+  assert(rules::hysteresis(21.9f,22,.5f,true));
+  assert(!rules::hysteresis(22,22,.5f,true));
   assert(rules::hysteresis(21.0f,22,1,false));assert(!rules::hysteresis(21.1f,22,1,false));assert(rules::hysteresis(21.9f,22,1,true));assert(!rules::hysteresis(22,22,1,true));assert(!rules::hysteresis(NAN,22,1,true));
   assert(!rules::relayAllowed(true,false,299999,0,300000,true));assert(rules::relayAllowed(true,false,300000,0,300000,true));assert(!rules::relayAllowed(true,true,999,0,300000,false));assert(rules::relayAllowed(true,false,1000,UINT32_MAX-1000,2000,true));
   rules::EncoderOffDelay offDelay;assert(offDelay.start(1000));assert(offDelay.active);assert(offDelay.remainingSeconds(1000)==30);assert(offDelay.remainingSeconds(29999)==2);assert(!offDelay.expire(30999));assert(offDelay.remainingSeconds(30999)==1);assert(offDelay.expire(31000));assert(!offDelay.active);assert(!offDelay.expire(31001));

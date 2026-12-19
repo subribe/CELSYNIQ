@@ -1,4 +1,4 @@
-/* CELSYNIQ 3.0.0 V3 FULL — Copyright (C) 2026 subribe <subribe@gmail.com> */
+/* CELSYNIQ HYST 2.0 RC1 — Copyright (C) 2026 subribe <subribe@gmail.com> */
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include <cstdint>
@@ -8,6 +8,23 @@ namespace rules {
 inline uint32_t elapsed(uint32_t now,uint32_t then){return now-then;}
 inline bool hysteresis(float t,float target,float h,bool relay){return std::isfinite(t)&&(relay?t<target: t<=target-h);}
 inline bool relayAllowed(bool desired,bool relay,uint32_t now,uint32_t lastOff,uint32_t minOffMs,bool safe){return safe&&desired&&(relay||elapsed(now,lastOff)>=minOffMs);}
+// One sample per minute. Advisory alarm only, never bypasses relay safety.
+struct ResponseWatch {
+  float last=NAN,rh=NAN,low=NAN;
+  unsigned same=0,minutes=0;
+  bool sample(float t,float humidity,bool valid,bool heating){
+    if(!valid){*this=ResponseWatch{};return false;}
+    if(t==last && humidity==rh) same++; else same=0;
+    last=t; rh=humidity;
+    if(!heating){minutes=0;low=NAN;}
+    else {
+      ++minutes;
+      if(!std::isfinite(low)||t<low)low=t;
+      if(t>=low+.2f){minutes=0;low=t;}
+    }
+    return same>=180 || (minutes>=120 && t-low<.12f);
+  }
+};
 struct EncoderOffDelay {
   static constexpr uint32_t DURATION_MS=30000UL;
   bool active=false;uint32_t deadline=0;

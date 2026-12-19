@@ -1,30 +1,20 @@
-# CELSYNIQ NEURON 2.0 RC1 • SYNAPSE
+# CELSYNIQ HYST 2.0 RC1
 
-Termostat pokojowy na ESP32-S3 N16R8. Działa lokalnie, także bez routera i Home Assistanta. Model SYNAPSE uczy się reakcji cieplnej domu, a sterownik MPC wykorzystuje prognozę do planowania grzania.
+Termostat pokojowy z histerezą dla ESP32-S3 N16R8, SHT41, DS3231 i ST7789. Dostępne tryby to Harmonogram, Manualny i OFF. Sterownik działa lokalnie. Wi-Fi, MQTT i Home Assistant są opcjonalne.
 
-**[Pobierz CELSYNIQ_2_0_RC1.zip](https://github.com/subribe/CELSYNIQ/releases/download/2.0_RC1/CELSYNIQ_2_0_RC1.zip)** · [Pierwsze uruchomienie](START_TUTAJ.txt) · [Dokumentacja](DOKUMENTACJA_CELSYNIQ.md) · [PDF](DOKUMENTACJA_CELSYNIQ.pdf) · [Audyt](audyt/AUDYT.md)
+**Zacznij od BENCH z odłączonym kotłem.** Wariant CO uruchamia fizyczne wyjście GPIO16. Przy porównywaniu urządzeń tylko jeden sterownik powinien być podłączony do kotła. Wersja wymaga sprawdzenia na sprzęcie.
 
-> **Wydanie testowe bez potwierdzenia na fizycznym sprzęcie.** Przed próbą ustaw OFF i odłącz sterowanie kotła. Urządzenie po aktualizacji może wznowić poprzedni tryb. Sprawdź stan styków przekaźnika.
+| Wariant | CELSYNIQ_BENCH_ONLY | Plik dla zgodnej partycji factory |
+|---|---|---|
+| BENCH | 1 (domyślnie) | [Symulowane żądanie CO](firmware/BENCH/HYST_2.0_RC1_BENCH_APP_ONLY.bin) |
+| CO | 0 | [Aktywne wyjście](firmware/CO/HYST_2.0_RC1_CO_APP_ONLY.bin) |
 
-## Wybór firmware
+Na nowej płytce użyj [instalacji przez USB](INSTALACJA_ARDUINO_IDE_ESP32S3.txt). Obrazy APP_ONLY nie zawierają bootloadera ani tablicy partycji.
 
-| Katalog | Działanie |
-| --- | --- |
-| [TEST](firmware/TEST) | BENCH wymusza nieaktywne wyjście CO przy polaryzacji HIGH. Zacznij od tego wariantu. |
-| [CO](firmware/CO) | CO ACTIVE może załączyć przekaźnik. Pierwsze próby grzania wymagają nadzoru. |
+[Instrukcja](DOKUMENTACJA_CELSYNIQ.md) · [PDF](DOKUMENTACJA_CELSYNIQ.pdf) · [Pinout](docs/PINOUT.md) · [Home Assistant](home-assistant/) · [Kolumny CSV](docs/CSV_KOLUMNY.md) · [Testy](tests/RESULTS.txt)
 
-Obrazy `APP_ONLY` zawierają samą aplikację dla zgodnej partycji factory pod adresem `0x10000`. Nie służą do zapisu całej pamięci od zera.
+## Testy lokalne
 
-## Konfiguracja i migracja
+Uruchom `CHROMIUM=/usr/bin/chromium bash tests/run.sh` w katalogu repozytorium. Wymagane są Python 3, PyYAML, Playwright, Node.js i kompilator C++17 z ASan oraz UBSan. Test komunikatów MQTT działa bez brokera przez `python3 tests/discovery.py /ścieżka/do/ArduinoJson/src`. Do odczytu stanu z sieci lokalnej służy `python3 tools/monitor.py ADRES_IP`.
 
-1. Zachowaj poprzedni firmware, konfigurację i historię CSV. Chroń kopię konfiguracji, ponieważ zawiera hasła.
-2. Połącz telefon z hotspotem termostatu. Adres IP i kod serwisowy znajdziesz w menu enkodera.
-3. W panelu WWW sprawdź czujnik, zegar DS3231 i stan wyjścia. W zakładce Harmonogram ustaw czas i temperatury dnia oraz nocy. Zatwierdzenie szybkiej konfiguracji włącza tryb inteligentny.
-
-SYNAPSE zaczyna naukę od zera. Wagi 1.x są niezgodne. RC1 dodaje pamięć sezonową, zapis modelu A/B i diagnostykę. Przywracanie konfiguracji zeruje uczenie. [Lista zmian](CHANGELOG.md)
-
-## Rozwój na gałęzi main
-
-Otwórz [CELSYNIQ.ino](CELSYNIQ/CELSYNIQ.ino) w Arduino IDE. **Źródła domyślnie sterują wyjściem CO.** Do prób ustaw `CELSYNIQ_BENCH_ONLY` na `1` w [BuildConfig.h](CELSYNIQ/BuildConfig.h). Użyto Arduino-ESP32 3.2.1, Flash 16 MB i OPI PSRAM.
-
-[Instalacja](INSTALACJA_ARDUINO_IDE_ESP32S3.txt) · [Biblioteki](LIBRARIES.txt) · [Home Assistant](home-assistant/) · [Testy](tests/) · [Licencja GPL-3.0-or-later](LICENSE)
+Licencja [GPL-3.0-or-later](LICENSE). Zobacz [komponenty zewnętrzne](THIRD_PARTY_NOTICES.txt).

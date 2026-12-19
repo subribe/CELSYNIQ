@@ -1,3 +1,8 @@
-# Home Assistant
+# Home Assistant i dwa termostaty
 
-Wybierz jedną automatyzację pogodową, dostosuj encje i temat MQTT w WebGUI. Opcjonalny heartbeat informuje o dostępności HA.
+1. Włącz integrację MQTT i automatyczne wykrywanie w Home Assistant. W każdym termostacie podaj adres brokera, port, konto i hasło. Zapisz różne nazwy, np. Salon i Salon HYST. Na HYST włącz MQTT Discovery.
+2. Otwórz integrację MQTT i sprawdź obie karty urządzeń. HYST używa identyfikatora celsyniq_hyst_XXXXXX z końcówką MAC, również jako identyfikatora klienta MQTT. Tematy sterowania i dostępności mają osobną bazę. Domyślny przykład to home/thermostat/celsyniq_hyst_123456. Dokładną bazę odczytaj z panelu. Dotychczasowy sterownik ma inny prefiks identyfikatora. Sprawdź również nazwy encji użytych w automatyzacjach.
+3. Na karcie klimatu auto uruchamia Harmonogram, heat oznacza tryb Manualny, a off wyłącza CO. Zmiana nastawy przełącza na Manualny i jest odrzucana w OFF. Dostępny jest także selektor trybu. Wysyłaj polecenia bez retain. Do bazy dodaj /mode/set dla trybu i /setpoint/set dla temperatury. Stan zbiorczy znajdziesz pod /state, dostępność pod /availability.
+4. Dla ikony HA skopiuj z panelu osobną automatyzację heartbeat lub zmień temat w heartbeat.yaml. Publikuje online co 30 sekund na bazę z końcówką /ha/heartbeat. Sygnał wygasa po 90 sekundach. Jego brak nie blokuje ogrzewania.
+5. Oba termostaty mogą odbierać te same pomiary z celsyniq/outdoor/set. Wybierz jeden przykład YAML dla temperatury lub temperatury i wilgotności. Podstaw nazwy encji i sprawdź daty ostatniego raportu. Przy różnych czujnikach ustaw osobne tematy. Nie duplikuj automatyzacji publikującej te same dane.
+6. Przy odłączonym kotle zmień na chwilę tryb HYST i sprawdź, czy drugi termostat zachował swój tryb. Przy braku encji sprawdź bazę, uprawnienia brokera i użyj ponownego wykrywania z Diagnostyki. Telemetria okresowa działa co 30, 15 lub 10 sekund zależnie od ustawienia.

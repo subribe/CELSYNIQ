@@ -1,6 +1,6 @@
-# Historia SYNAPSE 2.0 RC1
+# Historia CELSYNIQ HYST 2.0 RC1
 
-Próbka co minutę, separator średnik, kropka dziesiętna. Wartość — oznacza brak pomiaru. nn_seq identyfikuje źródło prognozy, zwykle poprzednią minutę.
+Próbka co minutę, separator średnik, kropka dziesiętna. Wartość — oznacza brak pomiaru. Maksymalnie 720 próbek w pamięci RAM. Pole przekaźnik pokazuje żądanie CO, stan_fizyczny opisuje polecenie wysłane do GPIO bez pomiaru styków.
 
 | Kolumna | Pole lub znaczenie |
 |---|---|
@@ -53,14 +53,5 @@ Próbka co minutę, separator średnik, kropka dziesiętna. Wartość — oznacz
 | `ram_B` | `heap` |
 | `psram_B` | `psram` |
 | `reset_code` | `resetReason` |
-| `nn_zapis_nr` | numer zapisu sieci |
-| `ai_wiek_s` | `aiAge` |
-| `ai_ms` | `aiMs` |
-| `uczenie` | `learning` |
-| `problem_ai` | `aiProblem` |
+| `problem_co` | Ostrzeżenie o braku reakcji instalacji lub stałym odczycie |
 | `powod` | `REASON` |
-| `nn_seq` | próbka źródłowa |
-| `nn_15_C` | prognoza +15 min |
-| `nn_30_C` | prognoza +30 min |
-| `nn_oceny` | liczba lokalnych ocen |
-| `nn_mae30_C` | średni błąd 30 min |

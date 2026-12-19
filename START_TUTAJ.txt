@@ -1,32 +1,13 @@
-CELSYNIQ NEURON 2.0 RC1 • SYNAPSE • ESP32-S3 N16R8
+CELSYNIQ HYST 2.0 RC1
 
-Wydanie do prób. Nie potwierdzono go na fizycznym sprzęcie.
-Najpierw przeczytaj dokumentację i audyt/AUDYT.md.
+Termostat pokojowy z regulacją dwustanową dla ESP32-S3 N16R8. Temperaturę i wilgotność mierzy SHT41, zegar DS3231 pozwala pracować bez sieci. Do regulacji wystarczy lokalny pomiar temperatury.
 
-1. Przed zmianą zachowaj działający firmware, konfigurację i historię CSV.
-   Zapisz dotychczasowy model w starym firmware. Kopia konfiguracji zawiera
-   hasła. Przełącz w OFF. Próby wykonuj z odłączonym sterowaniem kotła.
-2. Wybierz właściwą odmianę. Katalog firmware/TEST zawiera obraz BENCH
-   do pierwszej próby. Program wymusza nieaktywne wyjście CO przy przyjętej
-   polaryzacji HIGH. Nie ogrzeje domu. Osobno sprawdź stan styków na płytce.
-   W firmware/CO jest obraz z AKTYWNYM sterowaniem przekaźnika.
-3. Pliki APP_ONLY są obrazami samej aplikacji dla istniejącego, zgodnego
-   układu factory 0x10000. Nie są pełnymi obrazami pamięci do zapisu od zera.
-   Nie stosuj obu metod wgrywania jednocześnie.
-4. W Arduino IDE otwórz CELSYNIQ/CELSYNIQ.ino. W BuildConfig.h ustaw
-   CELSYNIQ_BENCH_ONLY na 1 do testów. Źródła w paczce mają domyślnie 0,
-   czyli aktywne wyjście. Ustaw ESP32S3 Dev Module, Flash 16 MB, OPI PSRAM,
-   USB CDC On Boot Enabled, Erase All Flash Disabled. Zostaw partitions.csv.
-   Użyto Arduino-ESP32 3.2.1. Sprawdź LIBRARIES.txt. Weryfikuj i wgraj przez USB.
-5. Na wyświetlaczu sprawdź wariant. BENCH pokazuje TEST · CO OFF.
-   W WebGUI sprawdź wersję, czujnik, zegar, stan wyjścia i pamięć.
-   W Harmonogramie wybierz Szybka konfiguracja lub ustaw pełną dobę ręcznie.
-   Szybka konfiguracja po potwierdzeniu włącza tryb Inteligentny.
-6. Urządzenie po aktualizacji może wznowić poprzedni tryb. Przy pierwszym
-   uruchomieniu domyślny jest Inteligentny. BENCH i CO mają osobne zapisy
-   modeli, ale wspólne ustawienia. Przed zmianą wariantu ponownie wybierz OFF.
-   Przed użyciem sprawdź działanie wyjścia bez kotła. Próby grzania nadzoruj.
+Pierwsze uruchomienie
 
-Wagi 1.x są niezgodne. SYNAPSE uczy się od zera. Nie importuje danych domu.
-Nie przywracaj konfiguracji rutynowo po aktualizacji. Przywracanie zeruje
-uczenie. Brak ręcznego eksportu i importu AI. Zapis wewnętrzny nadal działa.
+1.  Odłącz obwód sterowania kotłem. Zacznij od BENCH. Ten wariant pokazuje żądanie CO, a wyjście GPIO16 utrzymuje w stanie nieaktywnym przy polaryzacji HIGH. Sprawdź zgodność modułu i styków także przy resecie oraz zaniku zasilania.
+2.  Przytrzymaj enkoder 5 sekund. Odczytaj adres IP i kod serwisowy. Bez routera użyj hotspotu CELSYNIQ-H-XXXXXX. Otwórz adres z LCD w przeglądarce. Konto administratora ma nazwę admin, hasłem jest kod serwisowy.
+3.  Sprawdź pomiar, datę, godzinę, korekty czujników oraz plan. W razie potrzeby zapisz czas telefonu. Nowe urządzenie uruchamia harmonogram. Przy rozpoznaniu nieobsługiwanego trybu z poprzednich ustawień urządzenie przechodzi w OFF.
+4.  Sprawdź wyłączenie, ponowne załączenie po postoju, wykrycie wietrzenia i anulowanie. Wariant CO może uruchomić przekaźnik po starcie. Zanim podłączysz urządzenie do kotła, powtórz próbę na odłączonych stykach. Użyj właściwego dla kotła styku bezpotencjałowego.
+5.  Przy porównywaniu dwóch sterowników podłącz do kotła tylko jeden z nich. Drugi może pracować w BENCH. Liczniki pokazują żądania termostatu. Kocioł może rozpalić palnik kilkukrotnie w czasie jednego żądania.
+
+Dalej przeczytaj DOKUMENTACJA_CELSYNIQ.pdf i INSTALACJA_ARDUINO_IDE_ESP32S3.txt.
