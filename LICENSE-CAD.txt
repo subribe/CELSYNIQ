@@ -1,0 +1,8 @@
+CELSYNIQ Classic – obudowa V1.5
+Copyright 2026 subribe
+
+Modele CAD, pliki do druku, rendery i dokumentacja obudowy są udostępniane na licencji Creative Commons Uznanie autorstwa – Na tych samych warunkach 4.0 Międzynarodowe (CC BY-SA 4.0).
+https://creativecommons.org/licenses/by-sa/4.0/
+Pełna treść licencji: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Firmware jest objęty odrębną licencją GPL-3.0-or-later.

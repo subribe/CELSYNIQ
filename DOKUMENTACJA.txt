@@ -1,0 +1,78 @@
+CELSYNIQ CLASSIC 1.2.0 • 27.12.2026
+Termostat pokojowy ESP32-S3 N16R8
+
+PIERWSZY START
+Wyjście CO jest fizycznie aktywne, GPIO16 HIGH oznacza żądanie grzania. Pierwsze uruchomienie CLASSIC zaczyna się w OFF. Sprawdź odczyt, zegar, harmonogram, korekty i polaryzację przy odłączonym wejściu kotła. Wybierz Harmonogram lub Manualny. Kolejny restart odtwarza zapisany tryb bez wymuszenia. Zapis po zmianie następuje po około 1,2 s, OFF jest zapisywany od razu. Po starcie obowiązuje minimalny postój.
+
+SIEĆ
+MENU SERWISOWE
+Przytrzymaj enkoder 5 s i puść. Krótkie kliknięcia przełączają strony 1 → 2 → 3 → 4 → 1. Numer jest w prawym dolnym rogu. Przytrzymanie 2 s lub 30 s bezczynności zamyka menu. Regulacja działa w tle.
+1/4 System • IP, SSID, sygnał, HA, MQTT lub hasło hotspotu, data i czas.
+2/4 Ogrzewanie • blokada w minutach i sekundach, stan wyjścia CO, aktywna histereza, czas grzania i liczba załączeń dzisiaj. Przy OFF przekaźnika licznik dotyczy minimalnego postoju, przy ON minimalnej pracy. Zero nie oznacza żądania grzania. Liczniki dobowe zerują się po restarcie i po zmianie daty. Bez zegara pokazują dane od startu.
+3/4 Informacje • wersja, twórca, kontakt i oznaczenie licencji. Pełny tekst w LICENSE.
+4/4 Reset • początkowo bez zaznaczenia. Obrót w prawo wybiera najpierw reset Wi-Fi, następnie ustawienia fabryczne. W lewo cofasz wybór. Kliknij, aby otworzyć pytanie. Domyślne NIE zamyka menu bez zmian. Obróć w prawo na TAK i kliknij, aby wykonać reset.
+Reset Wi-Fi usuwa zapisany SSID i hasło sieci domowej. Pozostawia ustawienia regulatora i MQTT. Hotspot wystartuje bez restartu. Reset Wi-Fi dostępny też w WebGUI w zakładce Diagnostyka i serwis.
+Reset fabryczny wyłącza CO i uruchamia urządzenie ponownie w OFF. Kasuje dane sieci, MQTT, konfigurację HA w termostacie, korekty, własny plan, ustawienia, liczniki i dziennik. Przywraca domyślny plan i generuje nowe hasło hotspotu. Nie kasuje zegara sprzętowego, danych na brokerze ani encji i automatyzacji na serwerze HA. Przed ponownym podłączeniem sprawdź zachowane polecenia MQTT i automatykę.
+Bez sieci urządzenie udostępnia CELSYNIQ-<MAC>. Wejdź na http://192.168.4.1 i otwórz Ustawienia. Po połączeniu korzystaj z IP widocznego na LCD. Po 20 s bez połączenia hotspot uruchamia się także bez kasowania danych Wi-Fi. Panel nie wymaga hasła. Każdy z dostępem do niego może zmieniać nastawy. Używaj zaufanej sieci lokalnej.
+Zapisz adres brokera, port, użytkownika i hasło. Test MQTT sprawdza aktualne dane z formularza. Wykrywanie Home Assistant korzysta z prefiksu homeassistant. Znacznik HA wymaga automatyzacji heartbeat co 30 s i znika po 90 s ciszy. Sam MQTT nie potwierdza działania HA.
+
+OBSŁUGA
+Obrót w aktywnym trybie przechodzi do ręcznej nastawy co 0,5°C. Kliknięcie w Manualnym wraca do planu. Kliknięcie w Harmonogramie natychmiast wyświetla migający OFF na 30 s. W tym czasie przekaźnik może nadal grzać. Stały OFF oznacza zakończenie odliczania. Kolejne naciśnięcie lub obrót anuluje odliczanie. Kliknięcie w OFF wznawia poprzedni tryb. Podczas wietrzenia kliknięcie anuluje blokadę. OFF z WWW lub MQTT działa bez odliczania. Przyciski + i − w WebGUI ustawiają tryb ręczny, również z OFF. Kliknięcie zmienia podgląd o 0,1°C, przytrzymanie powtarza krok. Po 1,5 s od ostatniej zmiany wysyłana jest końcowa wartość. Zastosowanie trybu anuluje oczekującą edycję. Jeśli przez 10 s po wysłaniu nie ma potwierdzenia, sprawdź wskazanie termostatu. Dla histerezy powyżej 2°C WebGUI pyta o potwierdzenie przy zapisie regulacji lub planu.
+EKRAN LCD
+Duże cyfry pokazują temperaturę w domu. Kolor niebieski oznacza odczyt na progu załączenia lub niższy, czerwony powyżej nastawy plus histereza, zielony pozostałe wartości. Kolor jest wskazówką. Płomień pokazuje rzeczywiste żądanie CO. Szara pulsująca ikona oznacza oczekiwanie, również podczas postoju. Dłoń oznacza tryb ręczny. W Harmonogramie nie ma ikony trybu. OFF zastępuje nastawę po lewej. Brak pomiaru wewnętrznego sygnalizują kreski i trójkąt ostrzegawczy.
+Po prawej widnieje aktualny pomiar zewnętrzny, jeśli jest dostępny. Otwarte okno oznacza wietrzenie. Pod nim widać odczyt w domu oraz opcjonalny odczyt na zewnątrz. Kliknięcie kasuje wietrzenie. Czasy blokad i odliczanie sprawdzisz w Przeglądzie. Godzina pozostaje w menu serwisowym. Wilgotność sprawdzisz w WebGUI i HA.
+LCD wygładza ostatnią cyfrę. Sterownik używa aktualnego pomiaru po korekcie. Jasność zwykłą i spoczynkową ustawisz niezależnie.
+
+REGULACJA
+Włączenie przy temperaturze zadanej minus histereza, wyłączenie po osiągnięciu zadanej. Minimalny postój domyślnie 5 min. Minimalna praca 1 min może przedłużyć żądanie tylko poniżej zadanej +0,2°C. Ustaw 0 min, aby wyłączać dokładnie na progu. Brak czasu w Harmonogramie uruchamia nastawę ręczną do odzyskania zegara. Ustawienie czasu z telefonu wyłącza NTP. Synchronizacja NTP wymaga Wi-Fi, a jej potwierdzenie pojawia się po odpowiedzi serwera.
+Wymuszenie ON trwa do 10 min od komendy. Respektuje postój i kończy się najpóźniej przy zadanej +0,5°C lub 35°C. Po jego zakończeniu ponownie działa regulator. Wymuszenie OFF blokuje wyjście do zwolnienia, zmiany trybu, ręcznej zmiany nastawy lub restartu. Do trwałego wyłączenia użyj trybu OFF. Awaria SHT41 i OFF wyłączają CO. Termostat sygnalizuje stan wyjścia, nie potwierdza zapłonu kotła.
+
+HARMONOGRAM
+Jedna linia na przedział. Początek włącznie, koniec wyłącznie. Temperatura 5–35°C, histereza 0,1–5°C. Stosuj kropkę dziesiętną. Maksymalnie 64 wpisy i 1799 bajtów. Linie zaczynające się od # to komentarze.
+
+00:00-06:00,19,0.3
+06:00-12:00,22,0.3
+12:00-00:00,21,0.3
+06:00-09:00,23,0.3,P
+06:00-12:00,20,0.3,S,N
+
+P poniedziałek, W wtorek, Ś lub SR środa, C czwartek, PT piątek, S sobota, N niedziela. Brak dnia oznacza bazę codzienną. Wyjątki mają pierwszeństwo niezależnie od kolejności. W poniedziałek o 09:00 wraca 22°C. Dzień oznacza początek odcinka przez północ. Równe godziny oznaczają całą dobę. Luki i konflikty tego samego priorytetu blokują zapis. Zapis nie zmienia trybu.
+
+WIETRZENIE
+Wykrywanie korzysta z temperatury i wilgotności w domu. Szybki spadek może wstrzymać start na maksymalnie 2 min podczas potwierdzania. Po potwierdzeniu CO wyłącza się domyślnie na 60 min. Dalszy spadek może wydłużyć blokadę o kolejne odcinki po 10 min, łącznie do 60 min dodatkowo. Blokada ustępuje przy większej z wartości 12°C i zadana minus 3°C. To detekcja pośrednia. Możesz ją anulować lub wyłączyć.
+
+TEMPERATURA ZEWNĘTRZNA
+Funkcja opcjonalna. W Ustawieniach włącz temperaturę z HA i podaj encję i temat. Po zapisie generator aktualizuje się automatycznie. Skopiuj YAML z Dokumentacji. Wymagany aktualny zegar i JSON z temperature, valid oraz measured_at (czas Unix w sekundach). Limit wieku domyślnie 30 min, limit ciszy 300 s. Starszy, błędny lub brakujący pomiar znika z LCD. Ta wartość nie wpływa na grzanie.
+
+HOME ASSISTANT
+Temat bazowy znajdziesz w wygenerowanych przykładach YAML poniżej po odjęciu końcówki /ha/heartbeat. Sufiks zawiera pełny MAC. Po migracji sprawdź automatyzacje i stare encje. Komendy bez retain, względem bazy
+mode/set — auto, heat, off
+setpoint/set — nastawa w °C, aktywuje Manualny
+relay_override/set — AUTO, ON, OFF
+schedule/set — pełny tekst planu
+cancelVent/set — ON
+state — stan JSON
+availability — online lub offline
+ha/heartbeat — online
+
+DIAGNOSTYKA
+Historia CSV obejmuje do 720 minutowych próbek w PSRAM i znika po restarcie. Separator to średnik. Czas epoch równy 0 oznacza brak zegara. Cykle i czas żądania CO są liczone od północy lub ostatniego uruchomienia. Dziennik decyzji korzysta z LittleFS, awaryjnie z RAM. Kopia JSON obejmuje ustawienia regulacji, wyświetlacza, zegara, czujnika zewnętrznego i harmonogram. Nie zawiera haseł, połączeń sieciowych ani historii. Przywracanie wyłącznie w OFF. Po przywróceniu odśwież stronę.
+ Diagnostyka i kody błędów
+
+| Kod restartu ESP-IDF | Interpretacja |
+|---:|---|
+| 0 | Nieznana przyczyna |
+| 1 | Włączenie zasilania |
+| 2 | Reset zewnętrzny |
+| 3 | Restart programowy |
+| 4 | Panic / awaria programu |
+| 5 | Watchdog przerwań |
+| 6 | Watchdog zadania |
+| 7 | Inny watchdog |
+| 8 | Wybudzenie deep sleep |
+| 9 | Brownout — niskie napięcie |
+| 10 | Reset SDIO |
+| 11 | USB |
+| 12 | JTAG |
+| 13 | eFuse |
+| 14 | Zakłócenie zasilania |

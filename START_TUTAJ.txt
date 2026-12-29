@@ -1,0 +1,25 @@
+CELSYNIQ CLASSIC 1.2.0 • ESP32-S3 N16R8 • CO aktywne
+27.12.2026
+
+Aktualizacja z 1.1.0 zachowuje układ partycji i format ustawień. Przed wgraniem ustaw OFF. Sprawdź konfigurację po restarcie.
+Podgląd LCD znajdziesz w podglad/LCD.png. W Arduino IDE zachowaj wszystkie nagłówki, w tym Pixels.h i Screen.h.
+1. Zapisz dotychczasowe ustawienia i historię. Odłącz sterowanie kotłem na czas wgrywania i pierwszego sprawdzenia. Użyj USB do transmisji danych. Zamknij monitor portu.
+2. Gotowa kompilacja znajduje się w firmware. W Windows otwórz terminal w katalogu paczki i podaj numer portu płytki, np.
+   py -m pip install "esptool>=5,<6"
+   py wgraj.py COM5
+   Linux lub macOS — użyj python3 i właściwego portu, np. /dev/ttyACM0.
+   Skrypt weryfikuje sumy i zapisuje po kolei bootloader 0x0, tablicę partycji 0x8000 i aplikację 0x10000. Nie wykonuje erase-flash. Jeśli port nie wejdzie w tryb programowania, przytrzymaj BOOT, naciśnij i puść RESET, następnie zwolnij BOOT i ponów próbę. Po wgraniu naciśnij RESET.
+3. Przy pierwszym starcie CLASSIC sprawdź OFF i ustawienia. W komplecie jest tylko wariant z obsługą rzeczywistego przekaźnika. Kolejne uruchomienia zachowują zapisany tryb. Upewnij się, że nie ma starych komend retained w MQTT i że automatyzacje HA nie wysyłają poleceń podczas prób.
+4. Przytrzymaj enkoder 5 s. Z LCD odczytaj IP oraz hasło hotspotu, jeśli jest aktywny. Panel WWW bez logowania. Instrukcja jest w DOKUMENTACJA.txt i w zakładce Dokumentacja.
+5. Sprawdź odczyty, kierunek enkodera, OFF, reakcję na brak czujnika i przełączenie rzeczywistego przekaźnika przy odłączonym wejściu kotła. Postój po starcie wynosi domyślnie 5 min.
+
+MIGRACJA
+Paczka jest dla pinów RC1 i pamięci Flash 16 MB. Układ partycji taki jak w RC1. Przy innej wersji firmware obszar poprzedniego systemu plików może zostać zastąpiony. Pierwsze uruchomienie może utworzyć LittleFS. Zachowaj kopię wcześniejszych danych.
+CLASSIC używa własnego rekordu regulatora. Podejmuje próbę odczytu zgodnych nastaw RC1 z pamięci płytki lub podstawowych nastaw PREMIUM, jeśli nie ma przestrzeni celsyniq2. Uszkodzone lub niezgodne zapisy nie są importowane. Sprawdź plan i zegar. Stare pliki kopii RC1 nie są przeznaczone do importowania w CLASSIC. Konfiguracja sieci współdzieli zapis RC1. Pełny MAC zmienia identyfikatory względem RC1. Zaktualizuj YAML oraz automatyzacje w HA.
+
+ARDUINO IDE
+Otwórz CELSYNIQ/CELSYNIQ.ino wraz z całym folderem. ESP32S3 Dev Module, Arduino-ESP32 3.2.1, Flash 16 MB QIO, PSRAM OPI, CDC On Boot Enabled, Custom, Erase All Flash Disabled. Zostaw lokalny partitions.csv. Wersje bibliotek w LIBRARIES.txt. WebPage.h zawiera całą stronę, niczego nie trzeba osobno wgrywać do LittleFS.
+GPIO 8/9 SDA/SCL dla SHT41 i DS3231. LCD ST7789 170×320 poziomo, SCK 12, MOSI 11, CS 10, DC 13, RST 14, BL 21. Enkoder CLK 4, DT 5, SW 6. GPIO7 wolne. Reset Wi-Fi w menu 4/4. Wyjście CO 16, HIGH aktywne.
+
+WERYFIKACJA
+Kompilacja i testy programowe w tests. Nie wykonano testów na fizycznym ESP32, z kotłem ani na docelowym serwerze Home Assistant.
