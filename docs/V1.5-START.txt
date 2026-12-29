@@ -1,0 +1,39 @@
+CELSYNIQ CLASSIC   /   V1.5   /   OBUDOWA TERMOSTATU
+=====================================================
+
+1. Otwórz V1.5-Instrukcja-PL.pdf. Porównaj wymiary modułów na stronie 3.
+2. Do druku wybierz V1.5-Komplet.3mf. Zawiera 5 części po jednej sztuce.
+   Wszystkie części mieszczą się na stole 256 × 256 mm. Na mniejszym
+   stole rozmieść je ponownie albo wydrukuj osobno. Zachowaj skalę 100%.
+3. W slicerze wybierz profil drukarki, dyszy i materiału. Dla Bambu Lab P1S
+   zacznij od PLA, dyszy 0,4 mm, warstwy 0,16 mm, 4 obrysów, 5 warstw
+   górnych i dolnych oraz 20% wypełnienia. Sprawdź mosty w podglądzie.
+4. Najpierw wykonaj jeden zestaw próbny. Przed zgrzewaniem sprawdź
+   osadzenie płytek, klik, port USB, prowadzenie przewodów i zatrzaski.
+
+ZAWARTOŚĆ
+3MF     / pojedyncze części, w pozycjach do druku
+STL     / te same części jako siatki binarne, import w mm
+STEP    / bryły CAD w pozycjach montażowych, bez historii operacji
+Render  / widoki urządzenia, złożenia, mocowań, czujnika i stołu
+V1.5-Zlozenie.step   / 5 części obudowy, czujnik obok korpusu
+V1.5-SHA256.txt      / sumy kontrolne plików
+
+Nie drukuj ponownie tych samych części z innych formatów.
+3MF zawiera geometrię bez profilu drukarki i bez kodu maszynowego.
+Paczka dotyczy obudowy. Elektronika, firmware i schemat elektryczny
+pozostają poza jej zakresem. Rendery elektroniki służą do orientacji.
+
+ZMIANY I KONTROLA
+• ESP32-S3 – 5 dodatkowych końcówek niższych o 2 mm. Pełna opora
+  o szerokości 28,2 mm, szersza stopa i 3 żebra.
+• SHT41 – wspólny otwór pod U1 zamiast dwóch przedzielonych szczelin,
+  4 podpory PCB i 6 bocznych punktów zgrzewania. Kołki pokrywy są osobne.
+• Front, ramka enkodera, pokrętło D 5,7 mm i pokrywa czujnika zachowują
+  geometrię poprzedniego zestawu. Wszystkie części oznaczono V1.5.
+• Sprawdzono zamknięcie siatek, ponowny import brył STEP i kolizje
+  nominalnych obrysów modułów w modelu. Pliki CAD używają krzywych,
+  więc siatki druku mogą się nieznacznie różnić wskutek teselacji.
+• Zdjęcia pokazują poprzedni prototyp. Zmiany V1.5 nie przeszły próby
+  fizycznej. Przed serią zweryfikuj nową oporę, zgrzewanie ESP oraz
+  położenie układu U1 nad otworem z używaną wersją płytki SHT41.
